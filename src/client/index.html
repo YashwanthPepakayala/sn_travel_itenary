@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelPro Quantum - Ultimate Travel Management System</title>
+    <meta name="description" content="Enterprise-grade travel request management with quantum-level performance">
+    
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Critical CSS inline for performance -->
+    <style>
+        /* Critical path CSS for immediate rendering */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+        
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #0a0a0f;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        #root { 
+            min-height: 100vh;
+            width: 100%;
+        }
+        
+        .loading-fallback {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(ellipse at center, #1a0b3d 0%, #0a0a0f 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .fallback-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(79, 172, 254, 0.3);
+            border-top: 3px solid #4facfe;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .fallback-text {
+            position: absolute;
+            top: 60%;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1.2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="root">
+        <!-- Fallback loading screen for JS disabled/slow loading -->
+        <div class="loading-fallback">
+            <div class="fallback-spinner"></div>
+            <div class="fallback-text">Loading TravelPro Quantum...</div>
+        </div>
+    </div>
+
+    <!-- Main Application Entry Point -->
+    <script src="./main.jsx" type="module"></script>
+
+    <!-- Service Worker Registration for Offline Capability -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch((error) => {
+                        console.log('ServiceWorker registration failed');
+                    });
+            });
+        }
+    </script>
+
+    <!-- Global Error Handling -->
+    <script>
+        window.addEventListener('error', (event) => {
+            console.error('Global error caught:', event.error);
+            // Could send error reports to monitoring service
+        });
+
+        window.addEventListener('unhandledrejection', (event) => {
+            console.error('Unhandled promise rejection:', event.reason);
+            // Could send error reports to monitoring service
+        });
+    </script>
+
+    <!-- Performance Monitoring -->
+    <script>
+        // Monitor Core Web Vitals
+        function sendToAnalytics(metric) {
+            console.log('Performance metric:', metric);
+            // Send to analytics service
+        }
+
+        // First Contentful Paint
+        new PerformanceObserver((entryList) => {
+            for (const entry of entryList.getEntries()) {
+                sendToAnalytics({
+                    name: entry.name,
+                    value: entry.startTime,
+                    rating: entry.startTime > 2500 ? 'poor' : entry.startTime > 1800 ? 'needs-improvement' : 'good'
+                });
+            }
+        }).observe({entryTypes: ['paint']});
+
+        // Largest Contentful Paint
+        new PerformanceObserver((entryList) => {
+            const entries = entryList.getEntries();
+            const lastEntry = entries[entries.length - 1];
+            sendToAnalytics({
+                name: 'LCP',
+                value: lastEntry.startTime,
+                rating: lastEntry.startTime > 4000 ? 'poor' : lastEntry.startTime > 2500 ? 'needs-improvement' : 'good'
+            });
+        }).observe({entryTypes: ['largest-contentful-paint']});
+
+        // Cumulative Layout Shift
+        new PerformanceObserver((entryList) => {
+            let clsValue = 0;
+            for (const entry of entryList.getEntries()) {
+                if (!entry.hadRecentInput) {
+                    clsValue += entry.value;
+                }
+            }
+            sendToAnalytics({
+                name: 'CLS',
+                value: clsValue,
+                rating: clsValue > 0.25 ? 'poor' : clsValue > 0.1 ? 'needs-improvement' : 'good'
+            });
+        }).observe({entryTypes: ['layout-shift']});
+    </script>
+
+    <!-- Global System Information -->
+    <script>
+        window.TravelSystemInfo = {
+            version: '2.0.0-quantum',
+            buildDate: new Date().toISOString(),
+            features: {
+                quantumUI: true,
+                predictiveAnalytics: true,
+                realTimeUpdates: true,
+                advancedSecurity: true,
+                mobileOptimized: true,
+                offlineCapable: true,
+                accessibilityCompliant: true
+            },
+            performance: {
+                targetFCP: 1800,
+                targetLCP: 2500,
+                targetCLS: 0.1,
+                targetFID: 100
+            }
+        };
+        
+        console.log('%cTravelPro Quantum System Initialized', 'color: #4facfe; font-size: 16px; font-weight: bold;');
+        console.log('%cUltra-Premium Travel Management Platform', 'color: #f093fb; font-size: 14px;');
+        console.log('System Info:', window.TravelSystemInfo);
+    </script>
+</body>
+</html>
